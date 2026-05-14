@@ -16,7 +16,7 @@ func New(apiKey string) *OpenWeatherClient {
 
 // Метод получения координат по названию города
 func (o *OpenWeatherClient) Coordinates(city string) (Coordinates, error) {
-	url := "openweathermap.org"
+	url := "http:/" + "/api.openweathermap.org/geo/1.0/direct?q=%s&limit=1&appid=%s"
 
 	res, err := http.Get(fmt.Sprintf(url, city, o.apiKey))
 	if err != nil {
@@ -46,7 +46,7 @@ func (o *OpenWeatherClient) Coordinates(city string) (Coordinates, error) {
 
 // Метод получения погоды по широте и долготе (в метрической системе Celsius)
 func (o *OpenWeatherClient) Weather(lat, lon float64) (Weather, error) {
-	url := "openweathermap.org"
+	url := "https:/" + "/api.openweathermap.org/data/2.5/weather?lat=%f&lon=%f&units=metric&appid=%s"
 
 	res, err := http.Get(fmt.Sprintf(url, lat, lon, o.apiKey))
 	if err != nil {
