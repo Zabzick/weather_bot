@@ -66,7 +66,8 @@ func (h *Handler) handleUpdate(update tgbotapi.Update) {
 	roundedTemp := int(math.Round(weather.Temp))
 
 	// Формирование ответа со значком градуса Цельсия
-	replyText := fmt.Sprintf("В город %s температура %d°C", update.Message.Text, roundedTemp)
+
+	replyText := fmt.Sprintf("В городе %s температура %d°C", update.Message.Text, roundedTemp)
 
 	msg := tgbotapi.NewMessage(
 		update.Message.Chat.ID,
