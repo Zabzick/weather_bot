@@ -1,0 +1,10 @@
+meta:
+  environment: go
+  toolchain:
+    name: go
+    version: 1.22.0
+build:
+  artifacts:
+    - main
+run:
+  command: ./main
